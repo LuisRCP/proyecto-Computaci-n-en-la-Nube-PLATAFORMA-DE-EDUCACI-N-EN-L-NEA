@@ -1,0 +1,24 @@
+:root {
+    --page-bg: #0b1220;
+    --sidebar-bg: rgba(15, 23, 42, 0.96);
+    --topbar-bg: rgba(15, 23, 42, 0.88);
+    --card-bg: #111827;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #233041;
+    --nav-hover: rgba(148, 163, 184, 0.10);
+    --active-bg: rgba(34, 211, 238, 0.16);
+    --active-text: #67e8f9;
+    --search-bg: #111827;
+    --icon-btn-bg: #111827;
+    --avatar-bg: #111827;
+    --avatar-text: #f8fafc;
+    --chip-bg: rgba(148, 163, 184, 0.12);
+    --chip-text: #e2e8f0;
+    --progress-bg: #1f2937;
+
+    --accent: #22c55e;
+    --accent-2: #14b8a6;
+    --hero-from: #0f766e;
+    --hero-to: #14532d;
+}

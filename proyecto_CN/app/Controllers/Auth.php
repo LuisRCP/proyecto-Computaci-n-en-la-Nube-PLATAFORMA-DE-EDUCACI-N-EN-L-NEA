@@ -10,7 +10,6 @@ class Auth extends BaseController
     public function login()
     {
         $usuarioModel = new UsuarioModel();
-
         $data = $this->request->getJSON(true);
 
         $correo = $data['correo'] ?? null;
@@ -32,6 +31,13 @@ class Auth extends BaseController
             ]);
         }
 
+        if ((int)$usuario['activo'] !== 1) {
+            return $this->response->setJSON([
+                'status' => 403,
+                'message' => 'Usuario inactivo'
+            ]);
+        }
+
         if (!password_verify($password, $usuario['password'])) {
             return $this->response->setJSON([
                 'status' => 401,
@@ -39,14 +45,12 @@ class Auth extends BaseController
             ]);
         }
 
-        // Generar token
         $token = bin2hex(random_bytes(32));
 
         $usuarioModel->update($usuario['usuario_id'], [
             'api_token' => $token
         ]);
 
-        // ❗ ocultar password
         unset($usuario['password']);
 
         return $this->response->setJSON([
@@ -69,8 +73,12 @@ class Auth extends BaseController
         $ap_materno = $data['apellido_materno'] ?? null;
         $correo = $data['correo'] ?? null;
         $password = $data['password'] ?? null;
+        $tema = $data['tema'] ?? 'light';
 
-        // Validaciones
+        if (!in_array($tema, ['light', 'dark'], true)) {
+            $tema = 'light';
+        }
+
         if (!$nombre || !$ap_paterno || !$correo || !$password) {
             return $this->response->setJSON([
                 'status' => 400,
@@ -92,7 +100,6 @@ class Auth extends BaseController
             ]);
         }
 
-        // Verificar duplicado
         if ($usuarioModel->where('correo', $correo)->first()) {
             return $this->response->setJSON([
                 'status' => 409,
@@ -102,23 +109,21 @@ class Auth extends BaseController
 
         $db->transStart();
 
-        // Crear persona
         $persona_id = $personaModel->insert([
             'nombre' => $nombre,
             'apellido_paterno' => $ap_paterno,
             'apellido_materno' => $ap_materno
         ]);
 
-        // Crear usuario
         $usuario_id = $usuarioModel->insert([
             'persona_id' => $persona_id,
             'correo' => $correo,
             'password' => password_hash($password, PASSWORD_DEFAULT),
+            'tema' => $tema,
             'rol' => 'alumno',
             'activo' => 1
         ]);
 
-        // Generar token automático
         $token = bin2hex(random_bytes(32));
 
         $usuarioModel->update($usuario_id, [
@@ -137,7 +142,13 @@ class Auth extends BaseController
         return $this->response->setJSON([
             'status' => 201,
             'message' => 'Usuario registrado correctamente',
-            'token' => $token
+            'token' => $token,
+            'usuario' => [
+                'usuario_id' => $usuario_id,
+                'correo' => $correo,
+                'tema' => $tema,
+                'rol' => 'alumno'
+            ]
         ]);
     }
 }
