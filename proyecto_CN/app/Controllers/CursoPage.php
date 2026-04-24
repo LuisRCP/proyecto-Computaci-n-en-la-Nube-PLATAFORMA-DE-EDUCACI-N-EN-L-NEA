@@ -18,4 +18,11 @@ class CursoPage extends BaseController
             'title' => 'Mis cursos'
         ]);
     }
+
+    public function misCertificados()
+    {
+        return view('curso/mis_certificados', [
+            'title' => 'Mis certificados'
+        ]);
+    }
 }

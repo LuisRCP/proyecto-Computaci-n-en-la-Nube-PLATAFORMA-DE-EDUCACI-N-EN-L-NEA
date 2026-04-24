@@ -12,6 +12,7 @@ $routes->get('/', 'Home::index');
     $routes->get('curso/(:num)', 'CursoPage::ver/$1');
     $routes->get('perfil', 'UsuarioPage::index');
     $routes->get('mis-cursos', 'CursoPage::misCursos');
+    $routes->get('mis-certificados', 'CursoPage::misCertificados');
     
 
 $routes->group('api', function($routes) {
@@ -31,6 +32,7 @@ $routes->group('api', function($routes) {
     $routes->get('cursos/(:num)', 'Curso::ver/$1', ['filter' => 'authToken']);
     $routes->post('cursos/(:num)/calificar', 'Curso::calificar/$1', ['filter' => 'authToken']);
     $routes->get('cursos/(:num)/certificado', 'Curso::generarCertificado/$1', ['filter' => 'authToken']);
+    $routes->get('certificados', 'Curso::misCertificados', ['filter' => 'authToken']);
 
     // LECCIONES
     $routes->get('cursos/(:num)/lecciones', 'Leccion::porCurso/$1', ['filter' => 'authToken']);

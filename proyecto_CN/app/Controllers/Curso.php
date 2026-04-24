@@ -299,4 +299,31 @@ class Curso extends BaseController
             'cursos' => $cursos
         ]);
     }
+
+    public function misCertificados()
+    {
+        $usuario = $this->request->usuario;
+
+        if (!$usuario) {
+            return $this->response->setJSON([
+                'status' => 401,
+                'message' => 'No autenticado'
+            ]);
+        }
+
+        $db = \Config\Database::connect();
+
+        $certificados = $db->table('certificado c')
+            ->select('c.*, curso.nombre')
+            ->join('curso', 'curso.curso_id = c.curso_id')
+            ->where('c.usuario_id', $usuario['usuario_id'])
+            ->orderBy('c.fecha_generacion', 'DESC')
+            ->get()
+            ->getResultArray();
+
+        return $this->response->setJSON([
+            'status' => 200,
+            'certificados' => $certificados
+        ]);
+    }
 }

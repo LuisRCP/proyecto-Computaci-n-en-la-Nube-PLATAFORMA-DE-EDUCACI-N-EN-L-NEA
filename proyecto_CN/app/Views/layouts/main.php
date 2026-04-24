@@ -36,7 +36,7 @@
                 <span>Mis cursos</span>
             </a>
 
-            <a href="#" class="sidebar__link">
+            <a href="<?= site_url('mis-certificados') ?>" class="sidebar__link">
                 <i class="fa-solid fa-certificate"></i>
                 <span>Certificados</span>
             </a>
